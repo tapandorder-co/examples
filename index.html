@@ -871,7 +871,8 @@ function switchTo(id) {
   const next = shops.find(s => s.id === id); if (!next || next === shop) return;
   shop = next; filter = -1; query = ''; $('q').value = ''; $('search-wrap').classList.remove('has');
   setOpen(false); renderAll(); window.scrollTo({ top: 0 });
-  if (location.hash.slice(1) !== id) location.hash = id;
+  // Swap the address without adding a history entry, so the phone's Back button leaves the demo
+  if (location.hash.slice(1) !== id) history.replaceState(null, '', '#' + id);
 }
 const refresh = () => { save(); renderCards(); renderSheet(false); };
 
