@@ -292,6 +292,12 @@ input[type=search]::-ms-clear{display:none}
 
 <script>
 {
+// Remove ?from=flyer from the address bar so shared links stay clean (analytics should read it before this line)
+if (new URLSearchParams(location.search).has('from')) {
+  const u = new URL(location.href);
+  u.searchParams.delete('from');
+  history.replaceState(null, '', u.pathname + u.search + u.hash);
+}
 const WHATSAPP = '2349117416320';
 const naira = n => '₦' + Math.round(n).toLocaleString('en-NG');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
